@@ -467,9 +467,20 @@ public class MainFrame extends JFrame {
     }
 
     private void wireEvents() {
-        homeBtn.addActionListener(e -> rootCards.show(mainContent, VIEW_HOME));
+        homeBtn.addActionListener(e -> {
+            rootCards.show(mainContent, VIEW_HOME);
+            backBtn.setEnabled(false);
+        });
         browseBtn.addActionListener(e -> chooseAndScanFolder());
-        backBtn.addActionListener(e -> visualPanel.zoomOut());
+        backBtn.addActionListener(e -> {
+            FolderComposite cur = visualPanel.getCurrentFolder();
+            if (cur != null && cur.getParent() != null) {
+                visualPanel.zoomOut();
+            } else {
+                rootCards.show(mainContent, VIEW_HOME);
+                backBtn.setEnabled(false);
+            }
+        });
         stopBtn.addActionListener(e -> {
             if (activeScanner != null) {
                 activeScanner.requestStop();
@@ -497,7 +508,7 @@ public class MainFrame extends JFrame {
         visualPanel.setOnFolderChanged(folder -> {
             updateBreadcrumbs(folder);
             explorerPanel.selectFolder(folder);
-            backBtn.setEnabled(folder != null && folder.getParent() != null);
+            backBtn.setEnabled(folder != null);
         });
         visualPanel.setOnFileSelected(this::selectFileForAction);
         visualPanel.setOnPreviewFile(this::openPreviewDialog);
@@ -896,8 +907,7 @@ public class MainFrame extends JFrame {
     private void setBusyState(boolean busy) {
         homeBtn.setEnabled(!busy);
         browseBtn.setEnabled(!busy);
-        backBtn.setEnabled(!busy && visualPanel.getCurrentFolder() != null
-                && visualPanel.getCurrentFolder().getParent() != null);
+        backBtn.setEnabled(!busy && visualPanel.getCurrentFolder() != null);
     }
 
     private static class CategoryBarPanel extends JPanel {

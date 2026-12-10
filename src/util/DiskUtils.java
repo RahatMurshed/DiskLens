@@ -205,16 +205,21 @@ public final class DiskUtils {
                 Color base = getBackground() != null ? getBackground() : bgColor;
 
                 if (!isEnabled()) {
-                    g2.setColor(new Color(24, 28, 38));
+                    g2.setColor(new Color(22, 25, 34));
                     g2.fillRoundRect(0, 0, w, h, 8, 8);
+                    g2.setColor(new Color(38, 44, 58));
+                    g2.drawRoundRect(0, 0, w - 1, h - 1, 8, 8);
+                    setForeground(TEXT_MUTED);
                 } else if (ghost) {
                     g2.setColor(hovered ? BG_HOVER : base);
                     g2.fillRoundRect(0, 0, w, h, 8, 8);
                     g2.setColor(hovered ? new Color(75, 89, 120) : BORDER);
                     g2.drawRoundRect(0, 0, w - 1, h - 1, 8, 8);
+                    setForeground(TEXT_PRIMARY);
                 } else {
                     g2.setColor(hovered ? shift(base, 18) : base);
                     g2.fillRoundRect(0, 0, w, h, 8, 8);
+                    setForeground(Color.WHITE);
                 }
                 g2.dispose();
                 super.paintComponent(g);
